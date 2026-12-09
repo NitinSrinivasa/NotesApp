@@ -1,0 +1,24 @@
+1. Put test_api.py and test_selenium.py next to your REAL backend main.py, database.py, models.py, crud.py, and schemas.py. Replace the old test_api.py with this version.
+
+2. Make sure models.py exists as models.py; the file uploaded here was named "models(6).py".
+
+3. Install in your project virtualenv:
+   python -m pip install pytest fastapi sqlalchemy mysql-connector-python openai httpx selenium
+
+4. Run API/backend tests from the backend directory:
+   python -m pytest -v test_crud.py test_api.py
+
+   test_api.py creates a SQLite test engine, assigns it to database.engine before importing main, and overrides get_db. Real main.py is required; the uploaded main.py actually contains an OLD TEST FILE, not the application. Do NOT overwrite your real main.py with the uploaded file. If real main.py imports the engine directly from database, this approach should bypass MySQL create_all; if it does something different, fix after seeing real file.
+
+5. In a separate terminal, start React:
+   cd notes-frontend
+   npm start
+   (Do not run uvicorn / FastAPI on port 8000 during Selenium tests: test_selenium.py starts a mock API there.)
+
+6. In backend directory run:
+   python -m pytest -v test_selenium.py
+
+7. Your existing Playwright tests can run separately while the React frontend is up:
+   python -m pytest -v test_playwright.py
+
+8. The Selenium tests check the React UI with a mocked HTTP API. They are NOT full live-backend end-to-end tests. No test should be called passing until your terminal shows PASS.
